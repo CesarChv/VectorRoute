@@ -1,0 +1,33 @@
+# ---------- .NET ----------
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+TestResults/
+*.binlog
+
+# Base de datos local SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# ---------- Node / Vite ----------
+node_modules/
+frontend/dist/
+*.local
+npm-debug.log*
+yarn-error.log*
+
+# ---------- Editores / SO ----------
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------- Secretos ----------
+appsettings.*.Local.json
+.env
+.env.*
+!.env.example
