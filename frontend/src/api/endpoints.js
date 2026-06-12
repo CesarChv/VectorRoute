@@ -6,8 +6,8 @@ export const fetchConfig = () => api("/api/config");
 /* API de mapas propia (modo procedural) */
 export const fetchMapData = () => api("/api/map");
 
-export const searchPlaces = (term) =>
-  api(`/api/places?search=${encodeURIComponent(term)}`);
+export const searchPlaces = (term, lang = "es") =>
+  api(`/api/places?search=${encodeURIComponent(term)}&lang=${encodeURIComponent(lang)}`);
 
 /* Rutas */
 export const calculateRoutes = (waypoints, maxOptions = 3) =>

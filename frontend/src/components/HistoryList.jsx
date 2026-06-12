@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { deleteRoute, fetchRouteDetail, fetchRouteHistory } from "../api/endpoints.js";
 import { useAuth } from "../context/AuthContext.jsx";
 
 /** Historial de cálculos del usuario autenticado, con recarga y borrado. */
 export default function HistoryList({ refreshKey, onLoadRoute, onError }) {
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const [items, setItems] = useState([]);
 
@@ -28,7 +30,7 @@ export default function HistoryList({ refreshKey, onLoadRoute, onError }) {
       const detail = await fetchRouteDetail(id);
       onLoadRoute(detail);
     } catch (ex) {
-      onError?.(ex.message);
+      onError?.(t(`errors.${ex.code}`, { defaultValue: ex.message }));
     }
   };
 
@@ -37,15 +39,17 @@ export default function HistoryList({ refreshKey, onLoadRoute, onError }) {
       await deleteRoute(id);
       setItems((xs) => xs.filter((x) => x.id !== id));
     } catch (ex) {
-      onError?.(ex.message);
+      onError?.(t(`errors.${ex.code}`, { defaultValue: ex.message }));
     }
   };
+
+  const locale = i18n.language.startsWith("en") ? "en-US" : "es-ES";
 
   return (
     <section className="sb-sec">
       <div className="sb-sec-head">
         <h3>
-          Historial <span className="count">{items.length}</span>
+          {t("history.title")} <span className="count">{items.length}</span>
         </h3>
       </div>
       <ul className="hist-list">
@@ -57,23 +61,27 @@ export default function HistoryList({ refreshKey, onLoadRoute, onError }) {
             <li key={it.id} className="hist">
               <button
                 className="hist-main"
-                data-tip="Carga este cálculo en el mapa"
+                data-tip={t("history.loadTip")}
                 onClick={() => load(it.id)}
               >
                 <div className="wp-name">
-                  {(from?.name || "Origen") + " → " + (to?.name || "Destino")}
+                  {(from?.name || t("waypoints.origin")) +
+                    " → " +
+                    (to?.name || t("waypoints.destination"))}
                 </div>
                 <div className="wp-coord mut mono">
-                  {best ? `${best.distanceKm.toFixed(2)} km · ${Math.round(best.durationMinutes)} min` : ""}
+                  {best
+                    ? `${best.distanceKm.toFixed(2)} km · ${Math.round(best.durationMinutes)} ${t("routes.min")}`
+                    : ""}
                   {" · "}
-                  {new Date(it.createdAtUtc).toLocaleString()}
+                  {new Date(it.createdAtUtc).toLocaleString(locale)}
                 </div>
               </button>
               <button
                 className="x"
-                data-tip="Eliminar del historial"
+                data-tip={t("history.deleteTip")}
                 onClick={() => remove(it.id)}
-                aria-label="Eliminar del historial"
+                aria-label={t("history.deleteTip")}
               >
                 ×
               </button>

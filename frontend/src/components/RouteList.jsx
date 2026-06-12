@@ -1,9 +1,19 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ROUTE_COLORS } from "../lib/geo.js";
 import { fmt } from "./CoordReadout.jsx";
 
+/** Nombre localizado de una opción de ruta a partir de su rank. */
+export function useRouteName() {
+  const { t } = useTranslation();
+  return (rank) =>
+    rank === 0 ? t("routes.recommended") : t("routes.alternative", { n: rank });
+}
+
 /** Resultados del cálculo: distancia, duración y coordenadas de cada ruta. */
 export default function RouteList({ routes, activeRoute, onSelect, onExport }) {
+  const { t } = useTranslation();
+  const routeName = useRouteName();
   const [expanded, setExpanded] = useState(null);
 
   if (routes.length === 0) return null;
@@ -12,14 +22,14 @@ export default function RouteList({ routes, activeRoute, onSelect, onExport }) {
     <section className="sb-sec">
       <div className="sb-sec-head">
         <h3>
-          Rutas <span className="count">{routes.length}</span>
+          {t("routes.title")} <span className="count">{routes.length}</span>
         </h3>
         <button
           className="link"
-          data-tip="Descarga puntos y rutas en un archivo GeoJSON"
+          data-tip={t("routes.exportTip")}
           onClick={() => onExport("all")}
         >
-          Exportar
+          {t("routes.export")}
         </button>
       </div>
       <ul className="route-list">
@@ -32,22 +42,24 @@ export default function RouteList({ routes, activeRoute, onSelect, onExport }) {
                 <span className="route-swatch" style={{ background: color }} />
                 <div className="route-info">
                   <div className="route-top">
-                    <span className="route-name">{rt.name}</span>
-                    <span className="route-dur mono">{Math.round(rt.durationMinutes)} min</span>
+                    <span className="route-name">{routeName(rt.rank)}</span>
+                    <span className="route-dur mono">
+                      {Math.round(rt.durationMinutes)} {t("routes.min")}
+                    </span>
                   </div>
                   <div className="route-meta mono mut">
                     {rt.distanceKm.toFixed(2)} km
                     {rt.majorRoadFraction > 0 &&
-                      ` · ${Math.round(rt.majorRoadFraction * 100)}% vías rápidas`}
+                      ` · ${t("routes.fastRoads", { pct: Math.round(rt.majorRoadFraction * 100) })}`}
                   </div>
                 </div>
               </button>
               <button
                 className="route-exp"
                 onClick={() => setExpanded(open ? null : i)}
-                aria-label="Ver coordenadas"
+                aria-label={t("routes.showCoords")}
               >
-                {open ? "Ocultar coordenadas" : "Coordenadas"} {open ? "▴" : "▾"}
+                {open ? t("routes.hideCoords") : t("routes.showCoords")} {open ? "▴" : "▾"}
               </button>
               {open && (
                 <div className="route-coords">
@@ -60,7 +72,7 @@ export default function RouteList({ routes, activeRoute, onSelect, onExport }) {
                     </div>
                   ))}
                   <button className="link" onClick={() => onExport(i)}>
-                    Exportar esta ruta (GeoJSON)
+                    {t("routes.exportOne")}
                   </button>
                 </div>
               )}

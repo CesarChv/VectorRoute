@@ -8,5 +8,6 @@ namespace VectorRoute.Application.Abstractions;
 /// </summary>
 public interface IPlaceSearch
 {
-    Task<IReadOnlyList<PlaceDto>> SearchAsync(string? term, int limit, CancellationToken ct = default);
+    /// <param name="language">Código de idioma preferido para los resultados (es, en…); puede ignorarse.</param>
+    Task<IReadOnlyList<PlaceDto>> SearchAsync(string? term, int limit, string? language, CancellationToken ct = default);
 }

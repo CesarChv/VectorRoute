@@ -12,12 +12,16 @@ namespace VectorRoute.Infrastructure.Search;
 /// </summary>
 public class NominatimPlaceSearch(HttpClient http) : IPlaceSearch
 {
-    public async Task<IReadOnlyList<PlaceDto>> SearchAsync(string? term, int limit, CancellationToken ct = default)
+    public async Task<IReadOnlyList<PlaceDto>> SearchAsync(string? term, int limit, string? language, CancellationToken ct = default)
     {
         var query = term?.Trim();
         if (string.IsNullOrEmpty(query)) return [];
 
-        var url = $"search?q={Uri.EscapeDataString(query)}&format=jsonv2&limit={limit}&accept-language=es";
+        // solo códigos de idioma simples (es, en, en-US…) para no inyectar nada raro en la URL
+        var lang = language is not null && System.Text.RegularExpressions.Regex.IsMatch(language, "^[a-zA-Z-]{2,10}$")
+            ? language
+            : "es";
+        var url = $"search?q={Uri.EscapeDataString(query)}&format=jsonv2&limit={limit}&accept-language={lang}";
         List<NominatimResult>? results;
         try
         {

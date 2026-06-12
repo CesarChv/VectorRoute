@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { decToDMS, parseCoordinate } from "../lib/geo.js";
 
 const PLACEHOLDERS = {
@@ -8,27 +9,26 @@ const PLACEHOLDERS = {
 
 /**
  * Entrada manual de coordenadas con validación contra los límites del mapa.
- * Acepta decimal y GMS (40°25'00.5"N) en cualquiera de los dos modos.
+ * Acepta decimal (punto o coma) y GMS (40°25'00.5"N) en cualquiera de los dos modos.
  */
 export default function CoordForm({ projection, center, format, setFormat, onAdd }) {
+  const { t } = useTranslation();
   const [lat, setLat] = useState("");
   const [lng, setLng] = useState("");
   const [err, setErr] = useState("");
+
+  const west = t("geo.west");
 
   const submit = (e) => {
     e.preventDefault();
     const la = parseCoordinate(lat, true);
     const lo = parseCoordinate(lng, false);
     if (la === null || lo === null) {
-      setErr(
-        format === "dms"
-          ? `Introduce coordenadas válidas, p. ej. 40°25'00.5"N o 40.4168.`
-          : "Introduce coordenadas válidas, p. ej. 40.4168."
-      );
+      setErr(format === "dms" ? t("coord.invalidDms") : t("coord.invalid"));
       return;
     }
     if (!projection.contains(la, lo)) {
-      setErr("Fuera del área del mapa.");
+      setErr(t("coord.outOfBounds"));
       return;
     }
     setErr("");
@@ -39,8 +39,8 @@ export default function CoordForm({ projection, center, format, setFormat, onAdd
 
   const fillCenter = () => {
     if (format === "dms") {
-      setLat(decToDMS(center.lat, true));
-      setLng(decToDMS(center.lng, false));
+      setLat(decToDMS(center.lat, true, west));
+      setLng(decToDMS(center.lng, false, west));
     } else {
       setLat(center.lat.toFixed(5));
       setLng(center.lng.toFixed(5));
@@ -49,33 +49,35 @@ export default function CoordForm({ projection, center, format, setFormat, onAdd
 
   const la = parseCoordinate(lat, true);
   const lo = parseCoordinate(lng, false);
-  const ph = PLACEHOLDERS[format] ?? PLACEHOLDERS.dec;
+  const ph = format === "dms"
+    ? { lat: PLACEHOLDERS.dms.lat, lng: `3°42'13.7"${west}` }
+    : PLACEHOLDERS.dec;
 
   return (
     <section className="sb-sec">
       <div className="sb-sec-head">
-        <h3>Añadir punto</h3>
+        <h3>{t("coord.title")}</h3>
         <div className="seg">
           <button
             className={format === "dec" ? "on" : ""}
-            data-tip="Formato decimal: 40.41680"
+            data-tip={t("coord.decTip")}
             onClick={() => setFormat("dec")}
           >
-            Decimal
+            {t("coord.dec")}
           </button>
           <button
             className={format === "dms" ? "on" : ""}
-            data-tip={`Grados, minutos y segundos: 40°25'00.5"N`}
+            data-tip={t("coord.dmsTip")}
             onClick={() => setFormat("dms")}
           >
-            GMS
+            {t("coord.dms")}
           </button>
         </div>
       </div>
 
       <form className="coord-form" onSubmit={submit}>
         <div className="field">
-          <label>Latitud</label>
+          <label>{t("coord.lat")}</label>
           <input
             className="mono"
             inputMode={format === "dms" ? "text" : "decimal"}
@@ -85,7 +87,7 @@ export default function CoordForm({ projection, center, format, setFormat, onAdd
           />
         </div>
         <div className="field">
-          <label>Longitud</label>
+          <label>{t("coord.lng")}</label>
           <input
             className="mono"
             inputMode={format === "dms" ? "text" : "decimal"}
@@ -97,8 +99,8 @@ export default function CoordForm({ projection, center, format, setFormat, onAdd
         <button
           type="submit"
           className="btn-add"
-          data-tip="Añadir el punto a la ruta"
-          aria-label="Añadir punto"
+          data-tip={t("coord.addTip")}
+          aria-label={t("coord.addTip")}
         >
           +
         </button>
@@ -107,7 +109,7 @@ export default function CoordForm({ projection, center, format, setFormat, onAdd
         <div className="dms-hint mono">
           {format === "dms"
             ? `${la.toFixed(5)}, ${lo.toFixed(5)}`
-            : `${decToDMS(la, true)} · ${decToDMS(lo, false)}`}
+            : `${decToDMS(la, true, west)} · ${decToDMS(lo, false, west)}`}
         </div>
       )}
       {err && <div className="err">{err}</div>}
@@ -115,10 +117,10 @@ export default function CoordForm({ projection, center, format, setFormat, onAdd
         <button
           type="button"
           className="link"
-          data-tip="Rellena los campos con el centro del mapa"
+          data-tip={t("coord.useCenterTip")}
           onClick={fillCenter}
         >
-          Usar centro del mapa
+          {t("coord.useCenter")}
         </button>
       </div>
     </section>

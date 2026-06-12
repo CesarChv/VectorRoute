@@ -15,14 +15,14 @@ public class RegisterUserUseCase(
     {
         var email = request.Email?.Trim().ToLowerInvariant() ?? string.Empty;
         if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
-            throw new AppValidationException("El email no es válido.");
+            throw new AppValidationException("El email no es válido.", "INVALID_EMAIL");
         if (string.IsNullOrWhiteSpace(request.UserName))
-            throw new AppValidationException("El nombre de usuario es obligatorio.");
+            throw new AppValidationException("El nombre de usuario es obligatorio.", "USERNAME_REQUIRED");
         if (string.IsNullOrEmpty(request.Password) || request.Password.Length < 8)
-            throw new AppValidationException("La contraseña debe tener al menos 8 caracteres.");
+            throw new AppValidationException("La contraseña debe tener al menos 8 caracteres.", "PASSWORD_TOO_SHORT");
 
         if (await users.EmailExistsAsync(email, ct))
-            throw new ConflictException("Ya existe una cuenta con ese email.");
+            throw new ConflictException("Ya existe una cuenta con ese email.", "EMAIL_TAKEN");
 
         var user = new User
         {

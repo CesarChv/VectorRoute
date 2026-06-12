@@ -14,7 +14,7 @@ public class LoginUserUseCase(
         var email = request.Email?.Trim().ToLowerInvariant() ?? string.Empty;
         var user = await users.GetByEmailAsync(email, ct);
         if (user is null || !passwordHasher.Verify(request.Password ?? string.Empty, user.PasswordHash))
-            throw new AuthenticationFailedException("Email o contraseña incorrectos.");
+            throw new AuthenticationFailedException("Email o contraseña incorrectos.", "INVALID_CREDENTIALS");
 
         var token = tokenGenerator.Generate(user);
         return new AuthResponse(token.Value, token.ExpiresAtUtc, user.Email, user.UserName);

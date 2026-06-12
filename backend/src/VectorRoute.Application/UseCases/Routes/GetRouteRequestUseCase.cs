@@ -10,7 +10,7 @@ public class GetRouteRequestUseCase(IRouteRequestRepository routeRequests)
     public async Task<RouteRequestDetailDto> ExecuteAsync(Guid id, Guid userId, CancellationToken ct = default)
     {
         var entity = await routeRequests.GetByIdAsync(id, userId, ct)
-            ?? throw new NotFoundException("Ruta no encontrada.");
+            ?? throw new NotFoundException("Ruta no encontrada.", "ROUTE_NOT_FOUND");
 
         return new RouteRequestDetailDto(
             entity.Id,

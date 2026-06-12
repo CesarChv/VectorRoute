@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext.jsx";
 
 /** Inicio de sesión / registro contra /api/auth. Con sesión activa muestra el usuario. */
 export default function AuthPanel({ onAuthChanged }) {
+  const { t } = useTranslation();
   const { user, login, register, logout } = useAuth();
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
@@ -15,16 +17,16 @@ export default function AuthPanel({ onAuthChanged }) {
     return (
       <section className="sb-sec">
         <div className="sb-sec-head">
-          <h3>Cuenta</h3>
+          <h3>{t("auth.title")}</h3>
           <button
             className="link danger"
-            data-tip="Cierra la sesión en este navegador"
+            data-tip={t("auth.logoutTip")}
             onClick={() => {
               logout();
               onAuthChanged?.();
             }}
           >
-            Salir
+            {t("auth.logout")}
           </button>
         </div>
         <div className="auth-user">
@@ -47,7 +49,8 @@ export default function AuthPanel({ onAuthChanged }) {
       else await register(email, userName, password);
       onAuthChanged?.();
     } catch (ex) {
-      setErr(ex.message || "No se pudo iniciar sesión.");
+      // el backend manda un código estable; se traduce aquí, con su mensaje como respaldo
+      setErr(t(`errors.${ex.code}`, { defaultValue: ex.message || t("auth.fail") }));
     } finally {
       setBusy(false);
     }
@@ -56,19 +59,19 @@ export default function AuthPanel({ onAuthChanged }) {
   return (
     <section className="sb-sec">
       <div className="sb-sec-head">
-        <h3>Cuenta</h3>
+        <h3>{t("auth.title")}</h3>
         <div className="seg">
           <button className={mode === "login" ? "on" : ""} onClick={() => setMode("login")}>
-            Entrar
+            {t("auth.loginTab")}
           </button>
           <button className={mode === "register" ? "on" : ""} onClick={() => setMode("register")}>
-            Crear
+            {t("auth.registerTab")}
           </button>
         </div>
       </div>
       <form className="auth-form" onSubmit={submit}>
         <div className="field">
-          <label>Email</label>
+          <label>{t("auth.email")}</label>
           <input
             type="email"
             autoComplete="email"
@@ -79,12 +82,12 @@ export default function AuthPanel({ onAuthChanged }) {
         </div>
         {mode === "register" && (
           <div className="field">
-            <label>Nombre de usuario</label>
+            <label>{t("auth.userName")}</label>
             <input value={userName} onChange={(e) => setUserName(e.target.value)} required />
           </div>
         )}
         <div className="field">
-          <label>Contraseña</label>
+          <label>{t("auth.password")}</label>
           <input
             type="password"
             autoComplete={mode === "login" ? "current-password" : "new-password"}
@@ -96,11 +99,9 @@ export default function AuthPanel({ onAuthChanged }) {
         </div>
         {err && <div className="err">{err}</div>}
         <button className="btn-primary" disabled={busy}>
-          {busy ? "Un momento…" : mode === "login" ? "Iniciar sesión" : "Crear cuenta"}
+          {busy ? t("auth.busy") : mode === "login" ? t("auth.login") : t("auth.register")}
         </button>
-        <div className="auth-hint mut">
-          Con sesión iniciada, cada cálculo se guarda en tu historial.
-        </div>
+        <div className="auth-hint mut">{t("auth.hint")}</div>
       </form>
     </section>
   );

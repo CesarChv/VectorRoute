@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import CoordReadout from "./CoordReadout.jsx";
 
 export function waypointColor(index, total) {
@@ -12,12 +13,6 @@ export function waypointLabel(index, total) {
   return String.fromCharCode(65 + index);
 }
 
-function roleFor(index, total) {
-  if (index === 0) return "Origen";
-  if (index === total - 1 && total > 1) return "Destino";
-  return `Parada ${index}`;
-}
-
 /** Lista ordenable de puntos de ruta con botón de cálculo. */
 export default function WaypointList({
   waypoints,
@@ -28,26 +23,28 @@ export default function WaypointList({
   onClear,
   onCalculate,
 }) {
+  const { t } = useTranslation();
+
+  const roleFor = (index, total) => {
+    if (index === 0) return t("waypoints.origin");
+    if (index === total - 1 && total > 1) return t("waypoints.destination");
+    return t("waypoints.stop", { n: index });
+  };
+
   return (
     <section className="sb-sec">
       <div className="sb-sec-head">
         <h3>
-          Puntos de ruta <span className="count">{waypoints.length}</span>
+          {t("waypoints.title")} <span className="count">{waypoints.length}</span>
         </h3>
         {waypoints.length > 0 && (
-          <button
-            className="link danger"
-            data-tip="Quita todos los puntos de la ruta"
-            onClick={onClear}
-          >
-            Vaciar
+          <button className="link danger" data-tip={t("waypoints.clearTip")} onClick={onClear}>
+            {t("waypoints.clear")}
           </button>
         )}
       </div>
       {waypoints.length === 0 ? (
-        <div className="empty">
-          Añade al menos un origen y un destino. Toca el mapa o introduce coordenadas.
-        </div>
+        <div className="empty">{t("waypoints.empty")}</div>
       ) : (
         <ul className="wp-list">
           {waypoints.map((wp, i) => (
@@ -67,25 +64,25 @@ export default function WaypointList({
               <div className="wp-tools">
                 <button
                   disabled={i === 0}
-                  data-tip="Subir en el orden"
+                  data-tip={t("waypoints.up")}
                   onClick={() => onReorder(i, i - 1)}
-                  aria-label="Subir"
+                  aria-label={t("waypoints.up")}
                 >
                   ▲
                 </button>
                 <button
                   disabled={i === waypoints.length - 1}
-                  data-tip="Bajar en el orden"
+                  data-tip={t("waypoints.down")}
                   onClick={() => onReorder(i, i + 1)}
-                  aria-label="Bajar"
+                  aria-label={t("waypoints.down")}
                 >
                   ▼
                 </button>
                 <button
                   className="x"
-                  data-tip="Eliminar punto"
+                  data-tip={t("waypoints.remove")}
                   onClick={() => onRemove(wp.id)}
-                  aria-label="Eliminar"
+                  aria-label={t("waypoints.remove")}
                 >
                   ×
                 </button>
@@ -96,11 +93,11 @@ export default function WaypointList({
       )}
       <button
         className="btn-primary"
-        data-tip="Calcula hasta 3 rutas pasando por los puntos en orden"
+        data-tip={t("waypoints.calculateTip")}
         disabled={waypoints.length < 2 || calcState === "calc"}
         onClick={onCalculate}
       >
-        {calcState === "calc" ? "Calculando…" : "Calcular rutas"}
+        {calcState === "calc" ? t("waypoints.calculating") : t("waypoints.calculate")}
       </button>
     </section>
   );

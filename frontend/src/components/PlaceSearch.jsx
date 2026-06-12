@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { searchPlaces } from "../api/endpoints.js";
 import { fmt } from "./CoordReadout.jsx";
 
 /** Búsqueda de lugares con nombre contra GET /api/places (con debounce). */
 export default function PlaceSearch({ onSelect }) {
+  const { t, i18n } = useTranslation();
   const [term, setTerm] = useState("");
   const [matches, setMatches] = useState([]);
 
@@ -15,24 +17,24 @@ export default function PlaceSearch({ onSelect }) {
     }
     const timer = setTimeout(async () => {
       try {
-        setMatches(await searchPlaces(query));
+        setMatches(await searchPlaces(query, i18n.language));
       } catch {
         setMatches([]);
       }
     }, 200);
     return () => clearTimeout(timer);
-  }, [term]);
+  }, [term, i18n.language]);
 
   return (
     <section className="sb-sec">
-      <h3>Buscar lugar</h3>
+      <h3>{t("search.title")}</h3>
       <div className="search">
         <svg viewBox="0 0 20 20" width="16" height="16">
           <circle cx="9" cy="9" r="6" fill="none" stroke="#8A95A4" strokeWidth="1.8" />
           <path d="M14 14 L18 18" stroke="#8A95A4" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
         <input
-          placeholder="Ej. Plaza Mayor, Estación…"
+          placeholder={t("search.placeholder")}
           value={term}
           onChange={(e) => setTerm(e.target.value)}
         />

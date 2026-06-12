@@ -44,6 +44,7 @@ body {
 }
 .sb-brand { padding: 18px 20px 14px; border-bottom: 1px solid var(--line-2); }
 .sb-logo { display: flex; align-items: center; gap: 11px; }
+.sb-lang { margin-left: auto; }
 .sb-title { font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
 .sb-sub { font-size: 12px; color: var(--mut); margin-top: 1px; }
 

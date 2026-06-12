@@ -12,9 +12,11 @@ export function setToken(token) {
 }
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code) {
     super(message);
     this.status = status;
+    /** Código estable del backend (EMAIL_TAKEN, INVALID_CREDENTIALS…) para traducir el mensaje. */
+    this.code = code;
   }
 }
 
@@ -31,13 +33,15 @@ export async function api(path, { method = "GET", body } = {}) {
 
   if (!response.ok) {
     let detail = response.statusText;
+    let code;
     try {
       const problem = await response.json();
       detail = problem.detail || problem.title || detail;
+      code = problem.code;
     } catch {
       /* cuerpo no JSON */
     }
-    throw new ApiError(response.status, detail);
+    throw new ApiError(response.status, detail, code);
   }
   if (response.status === 204) return null;
   return response.json();

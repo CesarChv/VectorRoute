@@ -31,6 +31,8 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
                 type = $"https://httpstatuses.io/{status}",
                 title,
                 status,
+                // código estable para que el cliente traduzca el mensaje a su idioma
+                code = (ex as AppException)?.Code ?? "INTERNAL",
                 detail = status == StatusCodes.Status500InternalServerError
                     ? "Se produjo un error inesperado."
                     : ex.Message,

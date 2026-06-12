@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import AuthPanel from "./AuthPanel.jsx";
 import CoordForm from "./CoordForm.jsx";
 import HistoryList from "./HistoryList.jsx";
@@ -29,6 +30,9 @@ export default function Sidebar({
   onLoadHistory,
   onError,
 }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language.startsWith("en") ? "en" : "es";
+
   return (
     <aside className="sidebar">
       <header className="sb-brand">
@@ -53,7 +57,15 @@ export default function Sidebar({
           </svg>
           <div>
             <div className="sb-title">VectorRoute</div>
-            <div className="sb-sub">Planificador de rutas</div>
+            <div className="sb-sub">{t("app.subtitle")}</div>
+          </div>
+          <div className="seg sb-lang">
+            <button className={lang === "es" ? "on" : ""} onClick={() => i18n.changeLanguage("es")}>
+              ES
+            </button>
+            <button className={lang === "en" ? "on" : ""} onClick={() => i18n.changeLanguage("en")}>
+              EN
+            </button>
           </div>
         </div>
       </header>
@@ -72,10 +84,10 @@ export default function Sidebar({
           <div className="row-actions" style={{ padding: "0 4px 12px" }}>
             <button
               className="link"
-              data-tip="Usa la geolocalización del navegador"
+              data-tip={t("waypoints.myLocationTip")}
               onClick={onAddCurrent}
             >
-              Añadir mi ubicación
+              {t("waypoints.myLocation")}
             </button>
           </div>
         )}

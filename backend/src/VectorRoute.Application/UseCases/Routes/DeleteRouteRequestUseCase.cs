@@ -8,7 +8,7 @@ public class DeleteRouteRequestUseCase(IRouteRequestRepository routeRequests, IU
     public async Task ExecuteAsync(Guid id, Guid userId, CancellationToken ct = default)
     {
         var entity = await routeRequests.GetByIdAsync(id, userId, ct)
-            ?? throw new NotFoundException("Ruta no encontrada.");
+            ?? throw new NotFoundException("Ruta no encontrada.", "ROUTE_NOT_FOUND");
 
         routeRequests.Remove(entity);
         await unitOfWork.SaveChangesAsync(ct);

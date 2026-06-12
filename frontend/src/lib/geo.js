@@ -27,9 +27,9 @@ export function createProjection(mapData) {
   };
 }
 
-/** Coordenada decimal → grados/minutos/segundos (40°25'0.5"N). */
-export function decToDMS(dec, isLat) {
-  const hemi = isLat ? (dec >= 0 ? "N" : "S") : dec >= 0 ? "E" : "O";
+/** Coordenada decimal → grados/minutos/segundos (40°25'0.5"N). `west` = "O" en es, "W" en en. */
+export function decToDMS(dec, isLat, west = "O") {
+  const hemi = isLat ? (dec >= 0 ? "N" : "S") : dec >= 0 ? "E" : west;
   const v = Math.abs(dec);
   const d = Math.floor(v);
   const mfloat = (v - d) * 60;
@@ -46,9 +46,9 @@ export function parseCoordinate(text, isLat) {
   const raw = String(text ?? "").trim();
   if (!raw) return null;
 
-  // Decimal directo
-  if (/^[+-]?\d+(\.\d+)?$/.test(raw)) {
-    const v = parseFloat(raw);
+  // Decimal directo (acepta punto o coma como separador)
+  if (/^[+-]?\d+([.,]\d+)?$/.test(raw)) {
+    const v = parseFloat(raw.replace(",", "."));
     return validRange(v, isLat) ? v : null;
   }
 

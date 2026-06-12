@@ -1,0 +1,106 @@
+{
+  "app": {
+    "title": "VectorRoute — Planificador de rutas",
+    "subtitle": "Planificador de rutas",
+    "loading": "Cargando mapa…",
+    "connectFail": "No se pudo conectar con la API VectorRoute.",
+    "connectHint": "Arranca el backend (dotnet run) y recarga la página.",
+    "connectedWorld": "OpenStreetMap · OSRM · conectado",
+    "connectedOwn": "API VectorRoute · conectado",
+    "routesCount": "{{count}} rutas",
+    "hoverIdle": "Mueve el cursor sobre el mapa",
+    "mapHint": "Toca el mapa para añadir un punto · arrastra para mover · rueda para zoom"
+  },
+  "geo": {
+    "west": "O"
+  },
+  "toast": {
+    "currentAdded": "Punto «Mi ubicación» añadido",
+    "geoUnsupported": "Tu navegador no permite geolocalización",
+    "geoFail": "No se pudo obtener tu ubicación",
+    "noRoute": "No se encontró ruta entre los puntos",
+    "calcError": "Error al calcular la ruta",
+    "historyLoaded": "Cálculo cargado del historial",
+    "exported": "GeoJSON exportado"
+  },
+  "coord": {
+    "title": "Añadir punto",
+    "dec": "Decimal",
+    "dms": "GMS",
+    "decTip": "Formato decimal: 40.41680",
+    "dmsTip": "Grados, minutos y segundos: 40°25'00.5\"N",
+    "lat": "Latitud",
+    "lng": "Longitud",
+    "addTip": "Añadir el punto a la ruta",
+    "invalid": "Introduce coordenadas válidas, p. ej. 40.4168.",
+    "invalidDms": "Introduce coordenadas válidas, p. ej. 40°25'00.5\"N o 40.4168.",
+    "outOfBounds": "Fuera del área del mapa.",
+    "useCenter": "Usar centro del mapa",
+    "useCenterTip": "Rellena los campos con el centro del mapa"
+  },
+  "search": {
+    "title": "Buscar lugar",
+    "placeholder": "Ej. Plaza Mayor, Estación…"
+  },
+  "waypoints": {
+    "title": "Puntos de ruta",
+    "clear": "Vaciar",
+    "clearTip": "Quita todos los puntos de la ruta",
+    "empty": "Añade al menos un origen y un destino. Toca el mapa o introduce coordenadas.",
+    "origin": "Origen",
+    "destination": "Destino",
+    "stop": "Parada {{n}}",
+    "up": "Subir en el orden",
+    "down": "Bajar en el orden",
+    "remove": "Eliminar punto",
+    "calculate": "Calcular rutas",
+    "calculating": "Calculando…",
+    "calculateTip": "Calcula hasta 3 rutas pasando por los puntos en orden",
+    "myLocation": "Añadir mi ubicación",
+    "myLocationTip": "Usa la geolocalización del navegador",
+    "myLocationName": "Mi ubicación"
+  },
+  "routes": {
+    "title": "Rutas",
+    "export": "Exportar",
+    "exportTip": "Descarga puntos y rutas en un archivo GeoJSON",
+    "recommended": "Recomendada",
+    "alternative": "Alternativa {{n}}",
+    "min": "min",
+    "fastRoads": "{{pct}}% vías rápidas",
+    "showCoords": "Coordenadas",
+    "hideCoords": "Ocultar coordenadas",
+    "exportOne": "Exportar esta ruta (GeoJSON)"
+  },
+  "auth": {
+    "title": "Cuenta",
+    "logout": "Salir",
+    "logoutTip": "Cierra la sesión en este navegador",
+    "loginTab": "Entrar",
+    "registerTab": "Crear",
+    "email": "Email",
+    "userName": "Nombre de usuario",
+    "password": "Contraseña",
+    "busy": "Un momento…",
+    "login": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "hint": "Con sesión iniciada, cada cálculo se guarda en tu historial.",
+    "fail": "No se pudo iniciar sesión."
+  },
+  "history": {
+    "title": "Historial",
+    "loadTip": "Carga este cálculo en el mapa",
+    "deleteTip": "Eliminar del historial"
+  },
+  "errors": {
+    "INVALID_EMAIL": "El email no es válido.",
+    "USERNAME_REQUIRED": "El nombre de usuario es obligatorio.",
+    "PASSWORD_TOO_SHORT": "La contraseña debe tener al menos 8 caracteres.",
+    "EMAIL_TAKEN": "Ya existe una cuenta con ese email.",
+    "INVALID_CREDENTIALS": "Email o contraseña incorrectos.",
+    "MIN_WAYPOINTS": "Se necesitan al menos un origen y un destino.",
+    "MAX_WAYPOINTS": "Máximo 12 puntos por ruta.",
+    "ROUTE_NOT_FOUND": "Ruta no encontrada.",
+    "INTERNAL": "Se produjo un error inesperado."
+  }
+}

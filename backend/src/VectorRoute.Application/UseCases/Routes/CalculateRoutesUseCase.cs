@@ -23,9 +23,9 @@ public class CalculateRoutesUseCase(
         CalculateRoutesRequest request, Guid? userId, CancellationToken ct = default)
     {
         if (request.Waypoints is null || request.Waypoints.Count < 2)
-            throw new AppValidationException("Se necesitan al menos un origen y un destino.");
+            throw new AppValidationException("Se necesitan al menos un origen y un destino.", "MIN_WAYPOINTS");
         if (request.Waypoints.Count > MaxWaypoints)
-            throw new AppValidationException($"Máximo {MaxWaypoints} puntos por ruta.");
+            throw new AppValidationException($"Máximo {MaxWaypoints} puntos por ruta.", "MAX_WAYPOINTS");
 
         var maxOptions = Math.Clamp(request.MaxOptions, 1, MaxOptionsLimit);
         var coordinates = request.Waypoints
